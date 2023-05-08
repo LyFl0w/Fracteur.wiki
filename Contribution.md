@@ -1,0 +1,2 @@
+# Contribuer à Fracteur
+Si vous souhaitez contribuer à l'application Fracteur, en modifiant le code ou juste postant une idée, vous pouvez le faire en ouvrant une issue sur le dépôt GitHub ou en proposant une pull request avec vos modifications. Nous sommes toujours heureux de recevoir de nouvelles contributions !
