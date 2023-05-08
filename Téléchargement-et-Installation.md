@@ -15,5 +15,3 @@ Une autre option pour utiliser Fracteur est de télécharger et d'utiliser la de
 Ouvrez la page de releases de Fracteur sur GitHub : https://github.com/LyFl0w/Fracteur/releases
 
 Téléchargez la version souhaité de Fracteur disponible au format exe.
-
-Une fois téléchargé, exécutez le fichier pour lancer Fracteur.
