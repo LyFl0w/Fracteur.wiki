@@ -1,1 +1,17 @@
-en cours...
+### Pour créer une nouvelle fractale, c'est assez simple. 
+
+1. Il vous suffit de créer une nouvelle variable d'énumération dans l'énumération FractalType dans le fichier [fractalbase.py](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractalbase.py#L28). Cette énumération permet de définir des paramètres primordiales, comme une limite d'itération par exemple, pour encadrer l'utilisation de la fractale pour ne pas faire buger l'application.
+
+2. Ensuite créer un nouveau fichier .py dans le dossier [fractal_type](https://github.com/LyFl0w/Fracteur/tree/master/program/fractal/fractal_type) et créer une nouvelle classe qui hérite de la classe FractalBase. Cette classe permet de générer facilement des fractales grâce à la fonction abstraite [get_surface](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractalbase.py#LL23C5-L23C5) fournit par la classe abstraite [FractalBase](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractalbase.py#L15). Cette fonction sera exécuté à chaque fois qu'il sera nécessaire de recalculer l'image de votre fractale. Ainsi si l'application lag, c'est que votre fractale est trop couteuse en génération et que vous devez trouver un moyen d'optimiser son temps de calcul.
+
+3. Pour trouver les paramètres utiles à la génération de vos fractales, vous pouvez regarder l'exemple ci-dessous pour générer la fractale de mandelbrot. Vous trouverez tous les paramètres essentiels comme la taille ou les coordonnées de la fractale à générer, grâce à la classe [FractalManager](https://github.com/LyFl0w/Fracteur/blob/master/program/fractal/fractal_manger.py). Toutes les variables que l'on peut modifier à la volé par l'utilisateur dans les paramètres, comme l'itération (profondeur/complexité) de votre fractale, sont stockés dans la variable statique [fractal_settings](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/settings/settingsbase.py#L15).
+
+
+### Exemple avec la fractale Mandelbrot : 
+1. [Enumération Mandelbrot](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractalbase.py?plain=1#L31)
+
+2. [Classe génératrice de Mandelbrot](https://github.com/LyFl0w/Fracteur/blob/master/program/fractal/fractal_type/mandelbrot.py). Pour optimiser la vitesse de calculs on utilise [numba](https://numba.pydata.org/).
+
+3. Utilisation des paramètres essentiels, comme [la taille de la fractale](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractal_type/mandelbrot.py#L49), ou [les coordonnées de la fractale](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractal_type/mandelbrot.py#LL43C1-L47C47) fournit par la classe FractaleManager.
+
+4. Utilisation de paramètres de la fractale modifiables à la volé, comme [l'itération](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractal_type/mandelbrot.py#L50), grâce à la variable [fractal_settings](https://github.com/LyFl0w/Fracteur/blob/8382481f13962d0a0f3dcf84a952283b98b404cf/program/fractal/fractal_type/mandelbrot.py#L41) qui ne doit pas être importé au début du fichier PY de votre fractale.
